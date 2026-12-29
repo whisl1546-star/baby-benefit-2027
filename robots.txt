@@ -1,0 +1,8 @@
+# 2027 출산·육아 지원금 계산기 — robots.txt
+# GitHub Pages 배포 URL (whisl1546-star.github.io/baby-benefit-2027)
+User-agent: *
+Allow: /
+
+# Google AdSense 크롤러(Mediapartners-Google)와 검색 로봇은 위 Allow 규칙으로 허용됩니다.
+
+Sitemap: https://whisl1546-star.github.io/baby-benefit-2027/sitemap.xml

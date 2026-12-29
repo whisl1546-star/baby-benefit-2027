@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 출산·육아 지원금 계산기 — 아이맞이지원금·아동기본수당·육아휴직급여 한 번에</title>
+  <meta name="description" content="2027년 국회 확정 예산 기준 아이맞이지원금, 아동기본수당, 가정보육 가산금, 육아휴직급여를 출생 순위·출생월·거주 지역·보육 방식별로 바로 계산해 보세요. 2027년 1~6월 출생아 소급 정산도 확인할 수 있습니다." />
+  <link rel="canonical" href="https://whisl1546-star.github.io/baby-benefit-2027/" />
+  <meta property="og:title" content="2027 출산·육아 지원금 계산기" />
+  <meta property="og:description" content="2027년 국회 확정 예산 기준 아이맞이지원금·아동기본수당·육아휴직급여를 30초 만에 계산해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://whisl1546-star.github.io/baby-benefit-2027/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 출산·육아 지원금 계산기" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#14181F" />
+
+  <!-- [1] 네이버 서치어드바이저 소유확인 메타 태그: 사이트 등록 시 받은 content 값을 아래 주석을 풀고 채우세요.
+  <meta name="naver-site-verification" content="XXXXXXXXXXXX" />
+  -->
+  <!-- [2] Google Search Console 소유확인 메타 태그: 사이트 등록 시 받은 content 값을 아래 주석을 풀고 채우세요.
+  <meta name="google-site-verification" content="XXXXXXXXXXXXXXXXXXXXXXXX" />
+  -->
+  <!-- [3] Google AdSense 스크립트 슬롯: 애드센스 승인 후 아래 주석을 해제하고 ca-pub-XXXXXXXXXXXXXXXX를 본인 발행자 ID로 바꾸세요.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 출산·육아 지원금 계산기",
+    "url": "https://whisl1546-star.github.io/baby-benefit-2027/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "2027년 국회 확정 예산 기준 아이맞이지원금, 아동기본수당, 가정보육 가산금, 육아휴직급여를 계산하는 무료 웹 도구",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "featureList": [
+      "출생 순위·출생월·거주 지역·보육 방식별 2027 지원금 총액 계산",
+      "2027년 1~6월 출생아 소급 정산 안내",
+      "통상임금·휴직 개월별 육아휴직급여 계산"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --ground: #F6F7F9;
+      --card: #FFFFFF;
+      --fill: #F3F4F6;
+      --text: #111214;
+      --quiet: #6B7078;
+      --faint: #9AA0A8;
+      --key: #000000;
+      --on-key: #FFFFFF;
+      --good: #16A34A;
+      --good-bg: rgba(22, 163, 74, 0.12);
+      --warn: #D97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --blue: #2563EB;
+      --teal: #0D9488;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114;
+        --card: #1B1D22;
+        --fill: rgba(255, 255, 255, 0.08);
+        --text: #F4F5F7;
+        --quiet: #B6BAC4;
+        --faint: #7E8490;
+        --key: #F4F5F7;
+        --on-key: #111214;
+        --good: #4ADE80;
+        --good-bg: rgba(74, 222, 128, 0.16);
+        --warn: #FBBF24;
+        --warn-bg: rgba(251, 191, 36, 0.16);
+        --blue: #60A5FA;
+        --teal: #2DD4BF;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--quiet);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .site-nav a[aria-current="page"] {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    header {
+      padding: 4px 2px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--quiet);
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 16px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--quiet);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+    }
+    .tab-btn:active { transform: scale(0.97); }
+    .tab-btn.active {
+      background: var(--key);
+      color: var(--on-key);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card a { color: var(--blue); }
+    .hero {
+      background: linear-gradient(135deg, #14181F 0%, #1E293B 55%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .hero-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.76);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge-light {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .hero-amount {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .hero-amount .unit {
+      font-size: 20px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.76);
+      margin-left: 3px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero-stat .k {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .hero-stat .v {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--quiet);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      appearance: none;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex: 1 1 auto;
+      text-align: center;
+      transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.selected {
+      background: var(--key);
+      color: var(--on-key);
+    }
+    select, input[type="number"] {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: var(--fill);
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      outline: none;
+    }
+    select:focus, input[type="number"]:focus {
+      box-shadow: 0 0 0 2px var(--key);
+    }
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--key);
+      cursor: pointer;
+    }
+
+    /* Breakdown list */
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      min-height: 44px;
+    }
+    .row-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .row-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .row-desc {
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .row-val {
+      font-size: 15px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Bar Chart */
+    .bar-stack {
+      display: flex;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--fill);
+      gap: 2px;
+    }
+    .bar-seg {
+      height: 100%;
+      transition: width 220ms ease-out;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--quiet);
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    /* Status Pill */
+    .note-box {
+      background: var(--fill);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .note-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill.good { color: var(--good); background: var(--good-bg); }
+    .pill.warn { color: var(--warn); background: var(--warn-bg); }
+    .note-body {
+      margin: 0;
+      font-size: 13px;
+      color: var(--quiet);
+    }
+
+    /* Actions */
+    .btn-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--key);
+      color: var(--on-key);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 120ms ease-out;
+    }
+    .btn-main:active { transform: scale(0.98); }
+
+    /* Guide links */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 46px;
+      padding: 8px 2px;
+      border-bottom: 1px solid var(--fill);
+      color: var(--text) !important;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .link-row:last-child { border-bottom: 0; }
+    .link-row .chev { color: var(--quiet); font-weight: 700; }
+
+    .footer {
+      font-size: 12px;
+      color: var(--faint);
+      padding: 4px 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding-top: 2px;
+    }
+    .footer-links a {
+      color: var(--quiet);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .hidden { display: none !important; }
+    @media (min-width: 680px) {
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="index.html" aria-current="page">계산기</a>
+      <a href="guides.html">가이드 10편</a>
+      <a href="about.html">소개·출처</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="about.html#contact">문의</a>
+    </nav>
+
+    <header>
+      <h1>2027 출산·육아 지원금 계산기</h1>
+      <p class="sub">2026.12.2 국회 확정 예산(2027.1.1 이후 출생아 소급 적용) · 2026.12.29 서울시 발표 기준</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tab-birth" type="button" role="tab" aria-selected="true">출생·양육 지원금</button>
+      <button class="tab-btn" id="tab-leave" type="button" role="tab" aria-selected="false">육아휴직급여</button>
+    </div>
+
+    <!-- TAB 1: BIRTH & PARENTING -->
+    <section id="panel-birth" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="hero">
+        <div class="hero-label">
+          <span id="hero-subtitle">둘째 · 기본지역 · 가정보육 총 수령액</span>
+          <span class="badge-light" id="hero-retro-badge">소급 정산 대상</span>
+        </div>
+        <div class="hero-amount">
+          <span id="hero-total">5,040</span><span class="unit">만 원</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-stat">
+            <span class="k">초기 1년 아이맞이지원금</span>
+            <span class="v" id="hero-welcome">1,200만 원</span>
+          </div>
+          <div class="hero-stat">
+            <span class="k">출생~만 2세(24개월) 합계</span>
+            <span class="v" id="hero-24m">2,400만 원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <div class="field-label">출생 순위</div>
+          <div class="chips" id="order-chips">
+            <button class="chip" type="button" data-val="1">첫째</button>
+            <button class="chip selected" type="button" data-val="2">둘째</button>
+            <button class="chip" type="button" data-val="3">셋째 이상</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label class="field-label" for="birth-month">2027년 출생(예정)월</label>
+            <select id="birth-month">
+              <option value="1">2027년 1월</option>
+              <option value="2">2027년 2월</option>
+              <option value="3">2027년 3월</option>
+              <option value="4">2027년 4월</option>
+              <option value="5" selected>2027년 5월</option>
+              <option value="6">2027년 6월</option>
+              <option value="7">2027년 7월</option>
+              <option value="8">2027년 8월</option>
+              <option value="9">2027년 9월</option>
+              <option value="10">2027년 10월</option>
+              <option value="11">2027년 11월</option>
+              <option value="12">2027년 12월</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-label">거주 지역 구분</div>
+            <div class="chips" id="region-chips">
+              <button class="chip selected" type="button" data-val="base">기본지역 (서울 등)</button>
+              <button class="chip" type="button" data-val="pref">우대지역 (인구감소)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">0~1세(만 0~23개월) 보육 방식</div>
+          <div class="chips" id="care-chips">
+            <button class="chip selected" type="button" data-val="home">가정보육 (+월 30만)</button>
+            <button class="chip" type="button" data-val="center">어린이집 이용</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">만 13세 전 수령 구성</h2>
+        <div class="bar-stack">
+          <div class="bar-seg" id="seg-welcome" style="background:var(--blue); width:24%;"></div>
+          <div class="bar-seg" id="seg-01" style="background:var(--teal); width:24%;"></div>
+          <div class="bar-seg" id="seg-212" style="background:var(--quiet); width:52%;"></div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:var(--blue);"></span>아이맞이 <b id="leg-welcome">24%</b></span>
+          <span class="legend-item"><span class="dot" style="background:var(--teal);"></span>0~1세 수당 <b id="leg-01">24%</b></span>
+          <span class="legend-item"><span class="dot" style="background:var(--quiet);"></span>2~12세 수당 <b id="leg-212">52%</b></span>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <div class="row-left">
+              <span class="row-name">아이맞이지원금</span>
+              <span class="row-desc" id="desc-welcome">출생 후 1년간 분기별 300만 원 × 4회 (현금)</span>
+            </div>
+            <span class="row-val" id="val-welcome">1,200만 원</span>
+          </div>
+          <div class="row">
+            <div class="row-left">
+              <span class="row-name">아동기본수당 (0~1세 · 24개월)</span>
+              <span class="row-desc" id="desc-01">월 50만 원 (현금 40만 + 지역사랑상품권 10만)</span>
+            </div>
+            <span class="row-val" id="val-01">1,200만 원</span>
+          </div>
+          <div class="row">
+            <div class="row-left">
+              <span class="row-name">아동기본수당 (2~12세 · 132개월)</span>
+              <span class="row-desc" id="desc-212">월 20만 원 (현금 10만 + 지역사랑상품권 10만)</span>
+            </div>
+            <span class="row-val" id="val-212">2,640만 원</span>
+          </div>
+        </div>
+
+        <div class="note-box" id="retro-box">
+          <div class="note-head">
+            <span class="pill warn" id="retro-pill">소급 정산 안내</span>
+            <span id="retro-title">2027년 5월생 상반기 선지급 → 7월 정산</span>
+          </div>
+          <p class="note-body" id="retro-body"></p>
+        </div>
+
+        <div class="note-box">
+          <div class="note-head">
+            <span class="pill good">서울 추가 참고</span>
+            <span>지자체 출산축하금 별도</span>
+          </div>
+          <p class="note-body">서울 서대문구·구로구 등 자치구 자체 출산축하금은 첫째·둘째 지원이 없거나 셋째 이상부터 지원되는 곳이 많아요. 구별 조례는 매년 바뀔 수 있어 신청 전 관할 주민센터 공고를 확인하세요.</p>
+        </div>
+      </div>
+
+      <a class="btn-main" href="guides.html">가이드 보기 →</a>
+    </section>
+
+    <!-- TAB 2: PARENTAL LEAVE -->
+    <section id="panel-leave" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="hero">
+        <div class="hero-label">
+          <span id="leave-subtitle">단독 12개월 육아휴직급여 (2027년 현행 상한)</span>
+          <span class="badge-light">사후지급금 없음</span>
+        </div>
+        <div class="hero-amount">
+          <span id="leave-total">2,310</span><span class="unit">만 원</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-stat">
+            <span class="k">월평균 수령액</span>
+            <span class="v" id="leave-avg">192.5만 원</span>
+          </div>
+          <div class="hero-stat">
+            <span class="k">적용 통상임금</span>
+            <span class="v" id="leave-wage-stat">300만 원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label class="field-label" for="wage-input">월 통상임금 (만 원)</label>
+          <input id="wage-input" type="number" min="70" max="1000" step="10" value="300" />
+        </div>
+        <div class="field range-wrap">
+          <div class="field-label">
+            <span>휴직 개월 수</span>
+            <strong id="months-label">12개월</strong>
+          </div>
+          <input id="leave-months" type="range" min="1" max="18" value="12" />
+        </div>
+        <div class="rows">
+          <div class="row">
+            <div class="row-left">
+              <span class="row-name">1~3개월차 (100% · 상한 250만)</span>
+              <span class="row-desc" id="l-desc-1">3개월 × 250만 원</span>
+            </div>
+            <span class="row-val" id="l-val-1">750만 원</span>
+          </div>
+          <div class="row">
+            <div class="row-left">
+              <span class="row-name">4~6개월차 (100% · 상한 200만)</span>
+              <span class="row-desc" id="l-desc-2">3개월 × 200만 원</span>
+            </div>
+            <span class="row-val" id="l-val-2">600만 원</span>
+          </div>
+          <div class="row">
+            <div class="row-left">
+              <span class="row-name">7개월차 이후 (80% · 상한 160만)</span>
+              <span class="row-desc" id="l-desc-3">6개월 × 160만 원</span>
+            </div>
+            <span class="row-val" id="l-val-3">960만 원</span>
+          </div>
+        </div>
+        <div class="note-box">
+          <div class="note-head">
+            <span class="pill good">6+6 부모육아휴직제</span>
+            <span>부부 동시·순차 사용 시</span>
+          </div>
+          <p class="note-body">생후 18개월 이내 자녀에 대해 부모 모두 육아휴직을 쓰면 첫 6개월 상한이 1인당 250·250·300·350·400·450만 원으로 올라가요. (2027년 고용보험법 시행령 상한 변동 없음 기준)</p>
+        </div>
+      </div>
+
+      <a class="btn-main" href="posts/06-2027-parental-leave-pay.html">육아휴직급여 계산법 자세히 보기 →</a>
+    </section>
+
+    <!-- 2027 핵심 요약 -->
+    <section class="card" id="quick-facts">
+      <h2 class="card-title">2027년 출산·육아 지원 한눈에 보기</h2>
+      <div class="rows">
+        <div class="row">
+          <div class="row-left">
+            <span class="row-name">아이맞이지원금</span>
+            <span class="row-desc">2027.1.1 이후 출생아 · 분기별 4회 현금 · 우대지역 +500만 원</span>
+          </div>
+          <span class="row-val">1,000~2,000만</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <span class="row-name">아동기본수당</span>
+            <span class="row-desc">0~1세 가정양육 월 50만 · 2~12세 월 20만 (우대지역 월 30만)</span>
+          </div>
+          <span class="row-val">월 20~60만</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <span class="row-name">가정보육 가산금</span>
+            <span class="row-desc">어린이집을 이용하지 않는 0~1세 · 현금</span>
+          </div>
+          <span class="row-val">월 30만</span>
+        </div>
+        <div class="row">
+          <div class="row-left">
+            <span class="row-name">육아휴직급여 상한</span>
+            <span class="row-desc">1~3개월 250만 · 4~6개월 200만 · 7개월부터 80%·160만 (하한 70만)</span>
+          </div>
+          <span class="row-val">2027년 유지</span>
+        </div>
+      </div>
+      <p class="sub">세부 시행령·우대지역 명단·구별 조례는 공고 후 달라질 수 있습니다. <a href="about.html">출처와 기준</a>을 확인하세요.</p>
+    </section>
+
+    <!-- 가이드 10편 링크 -->
+    <section class="card" id="guide-teaser">
+      <h2 class="card-title">2027 지원금 가이드 10편</h2>
+      <div class="link-list">
+        <a class="link-row" href="posts/01-2027-welcome-grant.html"><span>2027년 아이맞이지원금 총정리</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/02-2027-child-basic-allowance.html"><span>2027년 아동기본수당 월 20만~60만 원 총정리</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/03-2027-jan-jun-retroactive.html"><span>2027년 1~6월 출생아 소급 정산 완벽 계산</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/04-2027-second-child-benefit.html"><span>2027년 둘째 출산 혜택 총정리</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/05-2027-home-care-vs-daycare.html"><span>0~1세 가정보육 vs 어린이집 지원금 비교</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/06-2027-parental-leave-pay.html"><span>2027년 육아휴직급여 계산법</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/07-2027-6plus6-parental-leave.html"><span>6+6 부모육아휴직제 월별 상한표</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/08-2027-seoul-childbirth-support.html"><span>2027년 서울시 달라지는 출산·결혼 혜택</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/09-2027-preferred-vs-base-region.html"><span>기본지역 vs 우대지역 지원금 차이 비교</span><span class="chev" aria-hidden="true">›</span></a>
+        <a class="link-row" href="posts/10-2027-birth-registration-checklist.html"><span>출생신고·행복출산 원스톱 신청 체크리스트</span><span class="chev" aria-hidden="true">›</span></a>
+      </div>
+      <a class="btn-main" href="guides.html">가이드 10편 전체 보기 →</a>
+    </section>
+
+    <div class="footer">
+      <span>근거: 보건복지부 「2027년 예산 153조 3,397억 원 확정」(2026.12.3), 고용보험법 시행령 제95조(2026.9.18 시행), 서울시 「2027 달라지는 서울생활」 예고(2026.12.29).</span>
+      <span>아동수당법 개정 및 세부 시행령·우대지역 목록은 공고 후 달라질 수 있는 참고용 계산기입니다.</span>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html">계산기</a>
+        <a href="guides.html">가이드 10편</a>
+        <a href="about.html">소개·출처</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="about.html#contact">문의</a>
+      </nav>
+      <span>© 2026 2027 출산·육아 지원금 계산기 · 문의 <a href="https://github.com/whisl1546-star/baby-benefit-2027/issues">GitHub Issues</a></span>
+    </div>
+  </div>
+
+  <script>
+    const K = {
+      order: "bb27_order",
+      month: "bb27_month",
+      region: "bb27_region",
+      care: "bb27_care",
+      wage: "bb27_wage",
+      months: "bb27_months"
+    };
+
+    const state = {
+      order: localStorage.getItem(K.order) || "2",
+      month: Number(localStorage.getItem(K.month) || "5"),
+      region: localStorage.getItem(K.region) || "base",
+      care: localStorage.getItem(K.care) || "home",
+      wage: Number(localStorage.getItem(K.wage) || "300"),
+      months: Number(localStorage.getItem(K.months) || "12")
+    };
+
+    function fmtMan(n) {
+      return Number(n).toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+    }
+
+    function setActiveChip(containerId, val) {
+      document.querySelectorAll(`#${containerId} .chip`).forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.val === String(val));
+      });
+    }
+
+    function renderBirth() {
+      const welcomeBase = state.order === "1" ? 1000 : state.order === "2" ? 1200 : 1500;
+      const welcome = welcomeBase + (state.region === "pref" ? 500 : 0);
+      const monthlyBase = state.region === "pref" ? 30 : 20;
+      const cashHalf = monthlyBase / 2;
+      const voucherHalf = monthlyBase / 2;
+      const homeBonus = state.care === "home" ? 30 : 0;
+
+      const m01 = monthlyBase + homeBonus;
+      const total01 = m01 * 24;
+      const total212 = monthlyBase * 132;
+      const totalAll = welcome + total01 + total212;
+      const total24m = welcome + total01;
+
+      const orderLabel = state.order === "1" ? "첫째" : state.order === "2" ? "둘째" : "셋째 이상";
+      const regionLabel = state.region === "pref" ? "우대지역" : "기본지역";
+      const careLabel = state.care === "home" ? "가정보육" : "어린이집 이용";
+
+      document.getElementById("hero-subtitle").textContent = `${orderLabel} · ${regionLabel} · ${careLabel} 총 수령액`;
+      document.getElementById("hero-total").textContent = fmtMan(totalAll);
+      document.getElementById("hero-welcome").textContent = `${fmtMan(welcome)}만 원`;
+      document.getElementById("hero-24m").textContent = `${fmtMan(total24m)}만 원`;
+
+      const q = welcome / 4;
+      document.getElementById("val-welcome").textContent = `${fmtMan(welcome)}만 원`;
+      document.getElementById("desc-welcome").textContent = `출생 후 1년간 분기별 ${fmtMan(q)}만 원 × 4회 (현금)`;
+      document.getElementById("val-01").textContent = `${fmtMan(total01)}만 원`;
+      document.getElementById("desc-01").textContent =
+        `월 ${m01}만 원 (현금 ${cashHalf + homeBonus}만 + 지역사랑상품권 ${voucherHalf}만)`;
+      document.getElementById("val-212").textContent = `${fmtMan(total212)}만 원`;
+      document.getElementById("desc-212").textContent =
+        `월 ${monthlyBase}만 원 (현금 ${cashHalf}만 + 지역사랑상품권 ${voucherHalf}만)`;
+
+      const pw = Math.round((welcome / totalAll) * 100);
+      const p01 = Math.round((total01 / totalAll) * 100);
+      const p212 = Math.max(0, 100 - pw - p01);
+      document.getElementById("seg-welcome").style.width = `${pw}%`;
+      document.getElementById("seg-01").style.width = `${p01}%`;
+      document.getElementById("seg-212").style.width = `${p212}%`;
+      document.getElementById("leg-welcome").textContent = `${pw}%`;
+      document.getElementById("leg-01").textContent = `${p01}%`;
+      document.getElementById("leg-212").textContent = `${p212}%`;
+
+      const badge = document.getElementById("hero-retro-badge");
+      const retroPill = document.getElementById("retro-pill");
+      const retroTitle = document.getElementById("retro-title");
+      const retroBody = document.getElementById("retro-body");
+
+      if (state.month <= 6) {
+        const preMonths = 7 - state.month; // e.g., May(5) -> May, June = 2 months
+        const oldVoucher = state.order === "1" ? 200 : 300;
+        const oldParent = state.care === "home" ? 100 * preMonths : 50 * preMonths;
+        const oldChild = 10 * preMonths;
+        const oldSum = oldVoucher + oldParent + oldChild;
+
+        badge.textContent = "소급 정산 대상";
+        retroPill.textContent = "소급 정산 대상";
+        retroPill.className = "pill warn";
+        retroTitle.textContent = `2027년 ${state.month}월생: 상반기 선지급 → 7월 이후 정산`;
+        retroBody.textContent =
+          `${state.month}~6월(${preMonths}개월) 동안 기존 기준(첫만남이용권 ${oldVoucher}만 + 부모급여 ${oldParent}만 + 아동수당 ${oldChild}만 ≈ ${fmtMan(oldSum)}만 원)을 먼저 받고, 7월 시행 후 개편 금액에서 기지급액을 뺀 차액을 일괄 정산받습니다.`;
+      } else {
+        badge.textContent = "개편 즉시 적용";
+        retroPill.textContent = "개편 즉시 적용";
+        retroPill.className = "pill good";
+        retroTitle.textContent = `2027년 ${state.month}월생: 출생 첫 달부터 새 제도 적용`;
+        retroBody.textContent =
+          `2027년 7월 이후 출생아는 별도 정산 절차 없이 출생 첫 달부터 아이맞이지원금(분기별 4회)과 아동기본수당(매월)을 바로 수령합니다.`;
+      }
+
+      setActiveChip("order-chips", state.order);
+      setActiveChip("region-chips", state.region);
+      setActiveChip("care-chips", state.care);
+      document.getElementById("birth-month").value = String(state.month);
+    }
+
+    function renderLeave() {
+      const w = Math.max(70, Number(state.wage) || 300);
+      const m = Math.min(18, Math.max(1, Number(state.months) || 12));
+
+      const m1 = Math.min(m, 3);
+      const m2 = Math.min(Math.max(m - 3, 0), 3);
+      const m3 = Math.max(m - 6, 0);
+
+      const p1 = Math.min(250, Math.max(70, w));
+      const p2 = Math.min(200, Math.max(70, w));
+      const p3 = Math.min(160, Math.max(70, Math.round(w * 0.8 * 10) / 10));
+
+      const s1 = m1 * p1;
+      const s2 = m2 * p2;
+      const s3 = m3 * p3;
+      const total = Math.round((s1 + s2 + s3) * 10) / 10;
+      const avg = Math.round((total / m) * 10) / 10;
+
+      document.getElementById("leave-subtitle").textContent = `단독 ${m}개월 육아휴직급여 (2027년 현행 상한)`;
+      document.getElementById("leave-total").textContent = fmtMan(total);
+      document.getElementById("leave-avg").textContent = `${fmtMan(avg)}만 원`;
+      document.getElementById("leave-wage-stat").textContent = `${fmtMan(w)}만 원`;
+      document.getElementById("months-label").textContent = `${m}개월`;
+      document.getElementById("l-desc-1").textContent = `${m1}개월 × ${fmtMan(p1)}만 원`;
+      document.getElementById("l-val-1").textContent = `${fmtMan(s1)}만 원`;
+      document.getElementById("l-desc-2").textContent = `${m2}개월 × ${fmtMan(p2)}만 원`;
+      document.getElementById("l-val-2").textContent = `${fmtMan(s2)}만 원`;
+      document.getElementById("l-desc-3").textContent = `${m3}개월 × ${fmtMan(p3)}만 원`;
+      document.getElementById("l-val-3").textContent = `${fmtMan(s3)}만 원`;
+      document.getElementById("wage-input").value = String(w);
+      document.getElementById("leave-months").value = String(m);
+    }
+
+    // Bind tabs
+    const tabBirth = document.getElementById("tab-birth");
+    const tabLeave = document.getElementById("tab-leave");
+    const panelBirth = document.getElementById("panel-birth");
+    const panelLeave = document.getElementById("panel-leave");
+
+    function switchTab(which) {
+      const isBirth = which === "birth";
+      tabBirth.classList.toggle("active", isBirth);
+      tabLeave.classList.toggle("active", !isBirth);
+      tabBirth.setAttribute("aria-selected", String(isBirth));
+      tabLeave.setAttribute("aria-selected", String(!isBirth));
+      panelBirth.classList.toggle("hidden", !isBirth);
+      panelLeave.classList.toggle("hidden", isBirth);
+      sessionStorage.setItem("bb27_tab", which);
+    }
+    tabBirth.addEventListener("click", () => switchTab("birth"));
+    tabLeave.addEventListener("click", () => switchTab("leave"));
+
+    // Bind controls (save only on user action)
+    document.querySelectorAll("#order-chips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.order = btn.dataset.val;
+        localStorage.setItem(K.order, state.order);
+        renderBirth();
+      });
+    });
+    document.querySelectorAll("#region-chips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.region = btn.dataset.val;
+        localStorage.setItem(K.region, state.region);
+        renderBirth();
+      });
+    });
+    document.querySelectorAll("#care-chips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.care = btn.dataset.val;
+        localStorage.setItem(K.care, state.care);
+        renderBirth();
+      });
+    });
+    document.getElementById("birth-month").addEventListener("change", (e) => {
+      state.month = Number(e.target.value);
+      localStorage.setItem(K.month, String(state.month));
+      renderBirth();
+    });
+    document.getElementById("wage-input").addEventListener("input", (e) => {
+      const v = Number(e.target.value);
+      if (!Number.isNaN(v) && v >= 1) {
+        state.wage = v;
+        localStorage.setItem(K.wage, String(v));
+        renderLeave();
+      }
+    });
+    document.getElementById("leave-months").addEventListener("input", (e) => {
+      state.months = Number(e.target.value);
+      localStorage.setItem(K.months, String(state.months));
+      renderLeave();
+    });
+
+    // Init
+    renderBirth();
+    renderLeave();
+    switchTab(sessionStorage.getItem("bb27_tab") || "birth");
+  </script>
+</body>
+</html>
